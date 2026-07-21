@@ -1,0 +1,48 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+
+<div class="chat-container">
+    <div class="users-list">
+        <h3>Користувачі</h3>
+        <ul>
+            {% for u in users %}
+                <li>
+                    <a href="{% url 'chat_with_user' u.username %}" class="{% if active_user == u %}active-user{% endif %}">
+                        {{ u.username }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="chat-box">
+        {% if active_user %}
+            <h3>Чат з {{ active_user.username }}</h3>
+            
+            <div class="messages-history">
+                {% for message in messages %}
+                    <div class="message-item {% if message.sender == request.user %}my-message{% else %}other-message{% endif %}">
+                        <div class="message-bubble">
+                            <strong>{{ message.sender.username }}:</strong> {{ message.content }}
+                            <div class="message-time">{{ message.timestamp|date:"H:i" }}</div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="chat-no-select">Немає повідомлень. Почніть розмову!</p>
+                {% endfor %}
+            </div>
+
+            <form method="post" class="chat-form">
+                {% csrf_token %}
+                <input type="text" name="content" placeholder="Введіть повідомлення..." class="chat-input" required autocomplete="off">
+                <button type="submit" class="btn">Надіслати</button>
+            </form>
+        {% else %}
+            <p class="chat-no-select">Виберіть користувача зліва, щоб почати чат.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

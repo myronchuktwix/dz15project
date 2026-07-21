@@ -1,0 +1,29 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<div class="reviews-container">
+    <h2>Відгуки до фільму: {{ movie.title }}</h2>
+    <p class="reviews-general-rating">Загальний рейтинг: <strong>{{ movie.rating }}</strong></p>
+    
+    <div class="reviews-list">
+        {% for review in reviews %}
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-author">{{ review.user.username }}</span>
+                    <span class="review-rating">Оцінка: {{ review.rating }}/10</span>
+                </div>
+                {% if review.text %}
+                    <p class="review-text">{{ review.text }}</p>
+                {% else %}
+                    <p class="review-text no-text">Користувач не залишив текстового відгуку.</p>
+                {% endif %}
+                <div class="review-date">{{ review.created_at|date:"d.m.Y H:i" }}</div>
+            </div>
+        {% empty %}
+            <p class="no-reviews">Ще немає жодного відгуку. Будьте першим!</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'movie_detail' movie.id %}" class="back-link">&larr; Назад до фільму</a>
+</div>
+{% endblock %}

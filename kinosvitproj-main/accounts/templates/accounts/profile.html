@@ -1,0 +1,20 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<div class="author-container" style="max-width: 800px; margin: 50px auto; color: white; line-height: 1.6; padding: 40px; background: #1a1a1a; border-radius: 10px;">
+    <h1>Мій профіль</h1>
+    <hr style="border: 0; height: 1px; background: #ffc107; margin-bottom: 20px;">
+    
+    <div style="font-size: 1.1em;">
+        <p><strong>Логін:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Дата приєднання:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'home' %}" style="color: #ffc107; text-decoration: none; border: 1px solid #ffc107; padding: 10px 20px; border-radius: 5px;">
+            Повернутися до каталогу
+        </a>
+    </div>
+</div>
+{% endblock %}

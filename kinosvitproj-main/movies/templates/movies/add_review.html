@@ -1,0 +1,27 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<div class="form-box">
+    <h2>Оцінити фільм: {{ movie.title }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="rating">Оцінка (від 1 до 10):</label>
+        <select name="rating" id="rating" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+        </select>
+        <label for="text">Текстовий відгук (необов'язково):</label>
+        <textarea name="text" id="text" placeholder="Напишіть свою думку про фільм..." rows="4"></textarea>
+
+        <button type="submit" class="submit-review-btn">Зберегти оцінку</button>
+    </form>
+</div>
+{% endblock %}

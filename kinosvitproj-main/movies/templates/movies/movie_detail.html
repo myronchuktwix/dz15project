@@ -1,0 +1,29 @@
+{% extends 'movies/base.html' %}
+{% block content %}
+<div class="detail-container">
+    <div class="poster-side">
+        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+    </div>
+    <div class="info-side">
+        <h1>{{ movie.title }}</h1>
+        <p><strong>Рік:</strong> {{ movie.year }}</p>
+        <p><strong>Режисер:</strong> {{ movie.director }}</p>
+        <p><strong>Жанр:</strong> {{ movie.genre }}</p>
+
+        <div class="movie-rating-block">
+            <p><strong>Рейтинг:</strong> ⭐ {{ movie.rating }}</p>
+            
+            <a href="{% url 'movie_reviews' movie.id %}" class="reviews-link">Відгуки</a>
+            
+            {% if user.is_authenticated %}
+                <a href="{% url 'add_review' movie.id %}" class="btn">Оцінити</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="login-prompt">Увійдіть, щоб оцінити</a>
+            {% endif %}
+        </div>
+
+        <p><strong>Опис:</strong></p>
+        <p>{{ movie.description }}</p>
+    </div>
+</div>
+{% endblock %}

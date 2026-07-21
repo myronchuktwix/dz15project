@@ -1,0 +1,9 @@
+{% extends 'movies/base.html' %}
+{% block content %}
+    <h2>Додати новий фільм</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зберегти фільм</button>
+    </form>
+{% endblock %}
