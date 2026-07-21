@@ -1,1 +1,5 @@
-pip freeze > requirements.txt
+django>=5.0
+gunicorn
+whitenoise
+psycopg2-binary
+dj-database-url
